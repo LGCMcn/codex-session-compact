@@ -1,0 +1,22 @@
+name: Tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  functional:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        python: ['3.10', '3.13']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python skills/session-compact/scripts/test_compact_session.py
+      - run: python -m unittest discover -s tests -v
+      - name: Test PowerShell bootstrap against local source
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./install.ps1 -SourceRoot $PWD -SkillsDir "$env:RUNNER_TEMP/compact-skill-test"

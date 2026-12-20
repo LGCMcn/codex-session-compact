@@ -1,0 +1,4 @@
+interface:
+  display_name: "会话压缩与恢复"
+  short_description: "备份并压缩 Codex 原会话，排查压缩报错并验证原会话恢复"
+  default_prompt: "使用 $session-compact 压缩指定的 Codex 原会话，保留最新任务和进度，备份后修复并测试回复。"
