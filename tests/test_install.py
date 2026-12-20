@@ -41,6 +41,13 @@ class InstallerTests(unittest.TestCase):
                 installer.install(ROOT, self.dest)
         self.assertEqual((target / "local-note.txt").read_text(encoding="utf-8"), "preserve")
 
+    def test_ascii_console_does_not_fail_after_install(self):
+        env = dict(os.environ, PYTHONIOENCODING="ascii")
+        result = subprocess.run([sys.executable, str(ROOT / "install.py"), "--skills-dir", str(self.dest)],
+                                capture_output=True, env=env)
+        self.assertEqual(result.returncode, 0, result.stderr.decode("ascii", errors="replace"))
+        self.assertTrue((self.dest / "session-compact" / "SKILL.md").is_file())
+
     def test_invalid_source_leaves_target_untouched(self):
         target, _ = installer.install(ROOT, self.dest)
         before = (target / "SKILL.md").read_bytes()

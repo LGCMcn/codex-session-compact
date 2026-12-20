@@ -9,9 +9,9 @@ if (-not $SourceRoot) {
     $installTemp = Join-Path ([System.IO.Path]::GetTempPath()) ('codex-session-compact-' + [guid]::NewGuid().ToString('N'))
     New-Item -ItemType Directory -Path $installTemp | Out-Null
     $archivePath = Join-Path $installTemp 'source.zip'
-    Invoke-WebRequest -Uri 'https://github.com/LGCMcn/codex-session-compact/archive/refs/tags/v0.1.0.zip' -OutFile $archivePath
+    Invoke-WebRequest -Uri 'https://github.com/LGCMcn/codex-session-compact/archive/refs/tags/v0.1.1.zip' -OutFile $archivePath
     Expand-Archive -LiteralPath $archivePath -DestinationPath $installTemp
-    $SourceRoot = Join-Path $installTemp 'codex-session-compact-0.1.0'
+    $SourceRoot = Join-Path $installTemp 'codex-session-compact-0.1.1'
 }
 $installer = Join-Path $SourceRoot 'install.py'
 if (-not (Test-Path -LiteralPath $installer -PathType Leaf)) { throw 'install.py missing' }

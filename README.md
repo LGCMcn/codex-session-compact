@@ -15,7 +15,7 @@
 Windows PowerShell：
 
 ```powershell
-irm https://raw.githubusercontent.com/LGCMcn/codex-session-compact/v0.1.0/install.ps1 | iex
+irm https://raw.githubusercontent.com/LGCMcn/codex-session-compact/v0.1.1/install.ps1 | iex
 ```
 
 命令会下载并执行该标签的安装脚本，默认装入 `~/.agents/skills/session-compact`。可先查看 [install.ps1](install.ps1) 和 [install.py](install.py)。更新会保留旧技能到技能目录之外的 `.session-compact-backups`，不会把旧技能一并加载。
@@ -23,7 +23,7 @@ irm https://raw.githubusercontent.com/LGCMcn/codex-session-compact/v0.1.0/instal
 已有 Git 的 macOS / Linux / Windows 用户也可用：
 
 ```sh
-git clone --branch v0.1.0 --depth 1 https://github.com/LGCMcn/codex-session-compact.git
+git clone --branch v0.1.1 --depth 1 https://github.com/LGCMcn/codex-session-compact.git
 cd codex-session-compact
 python3 install.py
 ```
@@ -94,7 +94,7 @@ python skills/session-compact/scripts/test_compact_session.py
 python -m unittest discover -s tests -v
 ```
 
-10 项压缩测试覆盖只读诊断、预演、备份、目标隔离、历史偏移、异常回滚、拒绝自改写、未归档目标、未知结构、错误 UUID / 空摘要和 Windows 文件替换回退。另有 4 项安装测试覆盖首次安装、升级保留旧版本、激活失败恢复和非法源路径。
+10 项压缩测试覆盖只读诊断、预演、备份、目标隔离、历史偏移、异常回滚、拒绝自改写、未归档目标、未知结构、错误 UUID / 空摘要和 Windows 文件替换回退。另有 5 项安装测试覆盖首次安装、升级保留旧版本、激活失败恢复、非法源路径和 ASCII 终端输出。
 
 GitHub Actions 在 Windows / Ubuntu、Python 3.10 / 3.13 上运行合成测试；Windows 还测试 PowerShell 本地安装入口。CI 不连接真实账号，不向真实会话发请求。合成测试通过不等于真实会话恢复，后者必须单独验证。
 

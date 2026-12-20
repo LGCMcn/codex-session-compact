@@ -15,7 +15,7 @@ Requirements: Python 3.10+; Windows PowerShell 5.1+ or PowerShell 7. Installatio
 Windows PowerShell:
 
 ```powershell
-irm https://raw.githubusercontent.com/LGCMcn/codex-session-compact/v0.1.0/install.ps1 | iex
+irm https://raw.githubusercontent.com/LGCMcn/codex-session-compact/v0.1.1/install.ps1 | iex
 ```
 
 This downloads and executes the installer at the specified tag. Default destination: `~/.agents/skills/session-compact`. Review [install.ps1](install.ps1) and [install.py](install.py) if desired. Updates preserve the previous skill in `.session-compact-backups` outside the skills tree to avoid duplicate discovery.
@@ -23,7 +23,7 @@ This downloads and executes the installer at the specified tag. Default destinat
 With Git, on macOS / Linux / Windows:
 
 ```sh
-git clone --branch v0.1.0 --depth 1 https://github.com/LGCMcn/codex-session-compact.git
+git clone --branch v0.1.1 --depth 1 https://github.com/LGCMcn/codex-session-compact.git
 cd codex-session-compact
 python3 install.py
 ```
@@ -95,7 +95,7 @@ python skills/session-compact/scripts/test_compact_session.py
 python -m unittest discover -s tests -v
 ```
 
-Ten compaction tests cover read-only inspection, dry runs, backups, target isolation, projection offsets, rollback, self-rewrite refusal, unarchived targets, unknown schemas, incorrect UUID / empty summary, and Windows replacement fallback. Four installer tests cover first installation, preserving previous versions, restoration after activation failure, and invalid source paths.
+Ten compaction tests cover read-only inspection, dry runs, backups, target isolation, projection offsets, rollback, self-rewrite refusal, unarchived targets, unknown schemas, incorrect UUID / empty summary, and Windows replacement fallback. Five installer tests cover first installation, preserving previous versions, restoration after activation failure, invalid source paths, and ASCII-console output.
 
 GitHub Actions runs synthetic tests on Windows / Ubuntu with Python 3.10 / 3.13, plus local PowerShell installation on Windows. CI never connects to real accounts or sends requests to real threads. Passing fixture tests is not proof of live recovery; verify that separately.
 
