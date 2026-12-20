@@ -2,7 +2,7 @@
 import argparse
 import ast
 from datetime import datetime, timezone
-import os
+import sys
 from pathlib import Path
 import shutil
 import uuid
@@ -52,6 +52,9 @@ def install(source, skills_dir):
 
 
 def main():
+    # Avoid reporting failure after a successful install on limited consoles.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="backslashreplace")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=Path(__file__).resolve().parent)
     parser.add_argument("--skills-dir", type=Path, default=Path.home() / ".agents" / "skills")
